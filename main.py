@@ -26,4 +26,20 @@ class Pyramida:
         
     def kresli_riadok(self,kolko:int):
         for _ in range(kolko):
+            self.kresli_stvorec()
+        self.pero.bk(self.strana_stvorca*kolko)
+        self.pero.lt(90)
+        self.pero.fd(self.strana_stvorca)
+        self.pero.rt(90)
+        self.pero.fd(self.strana_stvorca//2)
+        
+    def kresli_pyramidu(self):
+        for k in range(self.pocet_stvorcov,0,-1):
+            self.kresli_riadok(k)
+        self.tabula.update()
+        
+if __name__ == "__main__":
+    p = Pyramida(8)
+    p.kresli_pyramidu()
+    turtle.done()
             
