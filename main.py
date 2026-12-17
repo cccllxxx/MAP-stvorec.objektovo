@@ -15,5 +15,15 @@ class Pyramida:
         self.strana_stvorca = min(Pyramida.ROZL_X,Pyramida.ROZL_Y)//self.pocet_stvorcov
         self.tabula.tracer(0)
         self.pero.up()
-        self.pero.setpos(-Pyramida.ROZL_Y//2,-Pyramida.ROZL_Y//2)
+        self.pero.setpos(-min(Pyramida.ROZL_X,Pyramida.ROZL_Y)//2,-min(Pyramida.ROZL_X,Pyramida.ROZL_Y)//2)
         self.pero.down()
+        
+    def kresli_stvorec(self):
+        for _ in range(5):
+            self.pero.fd(self.strana_stvorca)
+            self.pero.left(90)
+        self.pero.right(90)
+        
+    def kresli_riadok(self,kolko:int):
+        for _ in range(kolko):
+            
